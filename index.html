@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberSafe Check | Community Cybersecurity Awareness</title>
+<style>
+:root{--bg:#07111f;--panel:#101f33;--panel2:#142840;--text:#edf5ff;--muted:#a9bbcf;--green:#39e6a5;--blue:#69b7ff;--red:#ff657a;--yellow:#ffd166;--line:#29415c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#12314b 0,transparent 35%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+header{padding:28px 6%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--green)}nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
+main{max-width:1100px;margin:38px auto;padding:0 20px}.hero{margin-bottom:28px}.eyebrow{color:var(--green);font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:10px 0 14px}.intro{color:var(--muted);max-width:760px}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:20px}.card{background:linear-gradient(145deg,var(--panel),#0d1a2b);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 12px 35px #0003}
+h2{font-size:20px;margin:0 0 8px}.hint{color:var(--muted);font-size:13px;margin:0 0 18px}
+textarea{width:100%;min-height:190px;resize:vertical;background:#081522;border:1px solid #38516d;border-radius:12px;color:var(--text);padding:15px;font:15px/1.5 Arial;outline:none}
+textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #39e6a51c}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:10px;padding:12px 18px;font-weight:bold;cursor:pointer}
+.primary{background:var(--green);color:#062018}.secondary{background:#20364e;color:var(--text);border:1px solid #38516d}
+button:hover{filter:brightness(1.08)}.result{display:none;margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
+.scoreline{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.score{font-size:42px;font-weight:800}.meter{height:10px;background:#263b52;border-radius:20px;overflow:hidden;margin:12px 0 18px}.meter>div{height:100%;width:0;background:var(--yellow);transition:width .3s}
+.status{font-weight:bold}.signals{padding-left:20px;color:var(--muted)}.signals li{margin:7px 0}
+.safe-note{font-size:12px;color:var(--muted);margin-top:14px}.side-list{padding-left:20px;color:var(--muted)}.side-list li{margin:10px 0}.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:5px 10px;color:var(--blue);font-size:12px;margin:4px 4px 0 0}
+footer{max-width:1100px;margin:25px auto 45px;padding:0 20px;color:var(--muted);font-size:12px}
+.notice{background:#2b2516;border:1px solid #67552a;color:#ffe6a6;padding:13px 15px;border-radius:12px;font-size:13px;margin-top:18px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}header{padding:22px 5%}nav a{margin:0 10px 0 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Cyber<span>Safe</span> Check</div>
+  <nav><a href="#checker">Check a message</a><a href="#learn">Safety tips</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">Community cyber safety project</div>
+    <h1>Pause. Check. Stay safe online.</h1>
+    <p class="intro">A simple awareness tool that checks pasted messages, SMS text and website links for common warning signs of phishing, digital-arrest scams and malicious application traps.</p>
+    <span class="pill">Phishing awareness</span><span class="pill">Digital-arrest awareness</span><span class="pill">Suspicious app awareness</span>
+  </section>
+  <div class="grid">
+    <section class="card" id="checker">
+      <h2>Check a suspicious message or link</h2>
+      <p class="hint">Paste the message or URL below. The check runs in this browser; your text is not uploaded or saved.</p>
+      <textarea id="inputText" placeholder="Example: Your bank account will be blocked today. Verify your KYC immediately at http://example-login.com"></textarea>
+      <div class="actions">
+        <button class="primary" onclick="analyzeText()">Analyze risk</button>
+        <button class="secondary" onclick="clearForm()">Clear</button>
+        <button class="secondary" onclick="loadExample()">Try an example</button>
+      </div>
+      <div class="result" id="result" aria-live="polite">
+        <div class="scoreline"><div class="score" id="score">0/100</div><div><div class="status" id="status">Risk level</div><div class="hint" id="summary"></div></div></div>
+        <div class="meter"><div id="meterFill"></div></div>
+        <h3>Warning signs found</h3>
+        <ul class="signals" id="signals"></ul>
+        <p class="safe-note">This is an educational, rule-based screening tool—not a guarantee. A low score does not prove that a message or link is safe.</p>
+      </div>
+    </section>
+    <aside class="card" id="learn">
+      <h2>Stay safe: quick checklist</h2>
+      <ul class="side-list">
+        <li>Never share an OTP, UPI PIN, password or banking details.</li>
+        <li>Do not install APK files sent through WhatsApp, SMS or unknown websites.</li>
+        <li>Government agencies and police do not conduct investigations by demanding money over video calls.</li>
+        <li>Do not click urgent account-verification links. Open the official app or type the official website address yourself.</li>
+        <li>Stop the conversation and verify using a trusted, independently found phone number.</li>
+        <li>If money is lost to cyber fraud in India, contact the bank immediately and call 1930; report at cybercrime.gov.in.</li>
+      </ul>
+      <div class="notice"><strong>Remember:</strong> Scammers create fear and urgency. Pause before you click, pay, share information or install an app.</div>
+    </aside>
+  </div>
+</main>
+<footer>
+  <p><strong>Project purpose:</strong> Educational community awareness prototype. The checker uses simple keyword and URL-pattern rules. It does not connect to police, banks, government databases, threat-intelligence feeds or external services.</p>
+  <p>For a real deployment, add expert-reviewed rules, accessibility testing, privacy review and feedback from community members. Do not enter real passwords, OTPs, personal or financial information into this demo.</p>
+</footer>
+<script>
+function analyzeText(){
+ const raw=document.getElementById('inputText').value.trim();
+ if(!raw){alert('Please paste a message or link first.');return;}
+ const t=raw.toLowerCase(), findings=[]; let score=0;
+ const add=(points,msg)=>{score+=points;findings.push(msg)};
+ const patterns=[
+  [/(urgent|immediately|within \d+ hours?|final warning|act now|account.{0,20}(blocked|suspended|frozen))/i,18,'Uses urgent or threatening language to pressure you.'],
+  [/(otp|one.time password|verification code|upi pin|cvv|password).{0,35}(share|send|tell|provide|verify)|((share|send|tell|provide).{0,25}(otp|upi pin|cvv|password))/i,25,'Requests sensitive information such as an OTP, PIN or password.'],
+  [/(digital arrest|police.{0,30}(case|arrest|investigation)|cbi|customs.{0,25}(parcel|package)|video call.{0,30}(police|arrest))/i,25,'Contains language commonly used in digital-arrest or impersonation scams.'],
+  [/(kyc|pan card|aadhaar|bank account).{0,35}(update|verify|expire|block)|((update|verify).{0,25}(kyc|pan|aadhaar))/i,15,'Uses KYC or identity-verification pressure.'],
+  [/(install|download).{0,35}(apk|application|app)|(\.apk\b)/i,20,'Encourages installing an app or APK from an unverified source.'],
+  [/(pay|transfer|send).{0,25}(money|rupees|rs\.?|₹)|((processing|release|security).{0,20}fee)/i,18,'Requests a payment, transfer or fee.'],
+  [/(prize|lottery|winner|gift card|free reward|claim.{0,20}reward)/i,12,'Promises a prize or reward that may be used as bait.']
+ ];
+ patterns.forEach(([re,p,msg])=>{if(re.test(t))add(p,msg)});
+ const urls=raw.match(/https?:\/\/[^\s<>"']+|www\.[^\s<>"']+/gi)||[];
+ urls.forEach(u=>{
+  const clean=u.replace(/[),.!?]+$/,''); let host='';
+  try{host=new URL(clean.startsWith('www.')?'https://'+clean:clean).hostname.toLowerCase()}catch(e){}
+  if(clean.toLowerCase().startsWith('http://'))add(18,'A link uses HTTP instead of encrypted HTTPS.');
+  if(host){
+   if(/^(?:\d{1,3}\.){3}\d{1,3}$/.test(host))add(25,'A link uses a raw IP address instead of a normal domain name.');
+   if(host.includes('xn--'))add(20,'A link uses an encoded domain name that may disguise its appearance.');
+   if((host.match(/-/g)||[]).length>=3)add(10,'A domain contains several hyphens; check it carefully.');
+   if(host.split('.').length>=5)add(8,'A link has an unusually long subdomain structure.');
+   if(/(login|verify|secure|account|update|bank|kyc)/i.test(host))add(8,'The domain contains words often used to imitate account or banking pages.');
+  }
+ });
+ score=Math.min(100,score);
+ let level,colour,summary;
+ if(score>=60){level='HIGH RISK';colour='var(--red)';summary='Several strong warning signs were detected. Do not click, pay, reply or install anything.'}
+ else if(score>=30){level='MEDIUM RISK';colour='var(--yellow)';summary='Some warning signs were detected. Verify independently before taking any action.'}
+ else {level='LOWER RISK';colour='var(--green)';summary='Few known warning signs were detected. This does not prove the content is safe.'}
+ if(!findings.length)findings.push('No configured warning pattern was detected. Scams can use wording this tool does not recognize.');
+ document.getElementById('score').textContent=score+'/100';
+ document.getElementById('status').textContent=level;
+ document.getElementById('status').style.color=colour;
+ document.getElementById('summary').textContent=summary;
+ document.getElementById('meterFill').style.width=score+'%';
+ document.getElementById('meterFill').style.background=colour;
+ const ul=document.getElementById('signals');ul.innerHTML='';
+ findings.forEach(f=>{const li=document.createElement('li');li.textContent=f;ul.appendChild(li)});
+ document.getElementById('result').style.display='block';
+}
+function clearForm(){document.getElementById('inputText').value='';document.getElementById('result').style.display='none'}
+function loadExample(){document.getElementById('inputText').value='URGENT: Your bank account will be blocked today. Complete KYC immediately. Share your OTP and install this APK to avoid arrest: http://bank-kyc-update.example.apk';analyzeText()}
+</script>
+</body>
+</html>
